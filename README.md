@@ -26,3 +26,7 @@ O catálogo público contém somente metadados (título, matéria, categoria e t
 ## Privacidade e autoria
 
 Não foram incluídos credenciais, arquivos pagos ou cópia do conteúdo do acervo comercial. O catálogo contém apenas metadados. As questões iniciais são inéditas/autoria própria, e não foram retiradas de provas reais. Os números anunciados pelas coleções externas não representam itens já importados. A biblioteca original continua exigindo autenticação própria.
+
+## Agenda de revisão
+
+A aba **Agenda de revisão** permite registrar atividades concluídas ou futuras, matéria, assunto, tempo, total de questões, acertos e itens em branco. A fração (ex.: 4/10) é exibida junto ao aproveitamento (40%) e, no formulário, ao saldo opcional de certo/errado (acertos menos erros). Estudo é verde; revisão é roxa. Ao marcar a opção de revisão automática, uma atividade concluída gera apenas uma revisão pendente: até 50% em 1 dia, acima de 50% e abaixo de 80% em 3 dias, a partir de 80% em 7 dias. Sem questões, sugere 3 dias. O registro pode ser editado e o planejamento não é compartilhado entre dispositivos. Os dados existentes da biblioteca e os favoritos continuam separados e preservados.
