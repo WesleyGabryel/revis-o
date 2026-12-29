@@ -17,6 +17,10 @@ Também é possível servir a pasta localmente com `python3 -m http.server 8000`
 - Importação em lote de PDFs, imagens, textos e dados JSON.
 - Atalhos para as quatro coleções originais da Biblioteca do Concurseiro.
 
+## Importar catálogo privado do Drive
+
+O catálogo `catalogo_revisao.json`, entregue separadamente e não incluído neste repositório, contém as referências dos 161 PDFs encontrados nas coleções do Drive. Em **Meus materiais**, selecione esse JSON e clique em **Importar selecionados**. Os cadernos aparecerão em **Questões**, os mapas em **Mapas mentais**, e todos serão pesquisáveis por assunto e título em **Meus materiais**. O leitor usa o PDF original quando você está autenticado na conta autorizada; se o Drive bloquear visualização incorporada, use **Abrir PDF original**. A contagem de questões indicada vem do título, não garante questões únicas. Os PDFs não são extraídos nem copiados para o GitHub.
+
 ## Importar seu próprio acervo
 
 Em **Meus materiais**, informe uma matéria e a categoria. Selecione vários arquivos licenciados para uso pessoal ou uma pasta inteira no computador. Se deixar a matéria em branco e selecionar a categoria automática, o aplicativo tenta classificá-los pelo nome ou caminho da pasta; os demais ficam em Sem matéria. PDFs e imagens são armazenados e lidos como arquivos; o aplicativo não extrai automaticamente questões a partir de PDFs nem baixa conteúdos protegidos da internet. Para importar questões individualmente pesquisáveis, use um JSON compatível e o botão **Modelo JSON**.
