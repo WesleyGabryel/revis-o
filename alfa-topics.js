@@ -22,14 +22,29 @@ function open(id){
  openModal('<div class="rowtop">'+tag(t.subject)+tag('Aula '+t.number)+'</div><h2>'+esc(title(t))+'</h2><p class="muted">Prompt autoral baseado no assunto da aula. Para revisar exatamente a apostila, anexe o PDF ao ChatGPT.</p><label>Tempo de leitura<select id="alfa-topic-minutes" class="field" style="width:100%;margin:12px 0"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option></select></label><textarea id="alfa-topic-prompt" class="field" readonly style="width:100%;min-height:200px">'+esc(prompt(t))+'</textarea><div class="actions" style="margin-top:12px">'+btn('Copiar prompt','alfa-topic-copy','','primary')+'<a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT ↗</a>'+btn('Agendar revisão','alfa-topic-plan',id)+'</div>');
  $('#alfa-topic-minutes').addEventListener('change',e=>{$('#alfa-topic-prompt').value=prompt(t,e.target.value)});
 }
+// Roteiro pedagógico padrão, disponível para qualquer visitante. Não contém resultados ou marcações de aulas concluídas.
+const STARTER=['0-1','0-2','8-1','8-2','10-1','10-2','9-1','9-2','3-1','3-2','0-3','0-4','8-3','8-4','10-3','10-4','9-3','9-4','3-3','3-4','0-5','0-6','8-5','8-6','10-5','10-6','9-5','9-6','0-8','8-7','8-8','8-9','8-10','10-7','9-7','9-8','9-9','9-10','9-11','9-12','9-15','5-2','5-3','5-4','5-5','2-1','2-3','2-4','2-5','2-6','4-2','4-3','4-4','6-1','6-2','6-3','6-4','7-1','7-2','7-3','1-1','1-2'];
+const START_KEY='revisao-roteiro-inicial-v2';
+let initialized=false;
+function initialPlan(){
+ if(initialized)return;
+ try{if(localStorage.getItem(START_KEY)==='yes'){initialized=true;return}}catch{}
+ const items=STARTER.map(id=>{const t=get(id);return{id,subject:t.subject,topic:title(t)}});
+ const added=Planner.addAlfaQueue(items,{startToday:true,initial:true});
+ if(added<0)return;
+ initialized=true;
+ try{localStorage.setItem(START_KEY,'yes')}catch{}
+ if(added>0)toast(added+' revisões do roteiro inicial adicionadas.');
+}
 function installSeed(){
- const h=location.hash; if(!h.startsWith('#agenda?alfa='))return;
+ const h=location.hash; if(!h.startsWith('#agenda?alfa=')){initialPlan();return;}
  const raw=h.slice('#agenda?alfa='.length).slice(0,5000);let ids=[];
  for(const part of raw.split(',')){const m=part.match(/^(\d{1,2})-(\d{1,3})$/);if(m&&get(part))ids.push(part);}
  ids=[...new Set(ids)];const items=ids.map(id=>{const t=get(id);return {id,subject:t.subject,topic:title(t)}});
- const added=Planner.addAlfaQueue(items);history.replaceState(null,'',location.pathname+location.search+'#agenda');
+ const added=Planner.addAlfaQueue(items,{startToday:true});if(added<0)return;history.replaceState(null,'',location.pathname+location.search+'#agenda');
  if(added)toast(added+' revisões do AlfaCon agendadas neste dispositivo.');
  else if(items.length)toast('Sem duplicar: os assuntos já estão na sua agenda.');
+ initialPlan();
 }
 document.addEventListener('input',e=>{if(e.target.id==='alfa-topic-search'){query=e.target.value;offset=0;results()}});
 document.addEventListener('change',e=>{if(e.target.id==='alfa-topic-subject'){discipline=e.target.value;offset=0;results()}});
