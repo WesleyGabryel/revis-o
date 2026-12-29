@@ -86,3 +86,13 @@
 .sidebar nav a[data-nav="agenda"]{border:1px solid #9274ef55;background:#9274ef12;color:var(--accent)}
 .sidebar nav a[data-nav="agenda"].active{background:#9274ef28}
 @media(max-width:600px){.collection-summary{flex-direction:column;align-items:flex-start}.collection-subjects{margin-right:-16px;padding-right:16px}}
+
+/* Leitura diária de PDF, distinta do estudo e da revisão. */
+.plan-legend .pdf{background:#479bd8}
+.plan-event.pdf{background:#234d75;border-color:#5195d0}
+.plan-event.pdf.pdf-done{background:#185c4d;border-color:#369879}
+.pdf-day-card{display:grid;gap:5px}
+.pdf-day-card .pdf-complete{width:100%;white-space:normal;font-size:12px}
+.pdf-daily-panel{border-left:3px solid #5195d0}
+.pdf-daily-panel h3{margin:12px 0 4px}
+.pdf-pill{background:#d4e9ff;color:#15416a}
