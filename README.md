@@ -19,7 +19,7 @@ Também é possível servir a pasta localmente com `python3 -m http.server 8000`
 
 ## Importar seu próprio acervo
 
-Em **Meus materiais**, informe uma matéria e a categoria. Selecione vários arquivos licenciados para uso pessoal. PDFs e imagens são armazenados e lidos como arquivos; o aplicativo não extrai automaticamente questões a partir de PDFs nem baixa conteúdos protegidos da internet. Para importar questões individualmente pesquisáveis, use um JSON compatível e o botão **Modelo JSON**.
+Em **Meus materiais**, informe uma matéria e a categoria. Selecione vários arquivos licenciados para uso pessoal ou uma pasta inteira no computador. Se deixar a matéria em branco e selecionar a categoria automática, o aplicativo tenta classificá-los pelo nome ou caminho da pasta; os demais ficam em Sem matéria. PDFs e imagens são armazenados e lidos como arquivos; o aplicativo não extrai automaticamente questões a partir de PDFs nem baixa conteúdos protegidos da internet. Para importar questões individualmente pesquisáveis, use um JSON compatível e o botão **Modelo JSON**.
 
 Exemplo JSON:
 
