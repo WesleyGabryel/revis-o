@@ -14,46 +14,15 @@ Também é possível servir a pasta localmente com `python3 -m http.server 8000`
 - Busca, filtros de disciplina e banca, paginação, revisão guiada, registro de erros e favoritos.
 - Modo claro/escuro, animação adaptada a preferências de movimento reduzido, layout responsivo.
 - Prompts de revisão para ChatGPT e buscas temáticas no TikTok (não são vídeos selecionados).
-- Importação em lote de PDFs, imagens, textos e dados JSON.
+- Catálogo automático de 161 PDFs com busca e filtros, sem passo de importação.
 - Atalhos para as quatro coleções originais da Biblioteca do Concurseiro.
 
-## Importar catálogo privado do Drive
+## Biblioteca automática
 
-O catálogo `catalogo_revisao.json`, entregue separadamente e não incluído neste repositório, contém as referências dos 161 PDFs encontrados nas coleções do Drive. Em **Meus materiais**, selecione esse JSON e clique em **Importar selecionados**. Os cadernos aparecerão em **Questões**, os mapas em **Mapas mentais**, e todos serão pesquisáveis por assunto e título em **Meus materiais**. O leitor usa o PDF original quando você está autenticado na conta autorizada; se o Drive bloquear visualização incorporada, use **Abrir PDF original**. A contagem de questões indicada vem do título, não garante questões únicas. Os PDFs não são extraídos nem copiados para o GitHub.
+A aba **Biblioteca** já apresenta os 161 PDFs catalogados: 97 cadernos de questões, 63 PDFs de mapas e um material adicional. Os filtros de matéria, categoria e título funcionam sem JSON ou upload. Os cadernos e mapas também aparecem nas abas **Questões** e **Mapas mentais**.
 
-## Importar seu próprio acervo
-
-Em **Meus materiais**, informe uma matéria e a categoria. Selecione vários arquivos licenciados para uso pessoal ou uma pasta inteira no computador. Se deixar a matéria em branco e selecionar a categoria automática, o aplicativo tenta classificá-los pelo nome ou caminho da pasta; os demais ficam em Sem matéria. PDFs e imagens são armazenados e lidos como arquivos; o aplicativo não extrai automaticamente questões a partir de PDFs nem baixa conteúdos protegidos da internet. Para importar questões individualmente pesquisáveis, use um JSON compatível e o botão **Modelo JSON**.
-
-Exemplo JSON:
-
-```json
-{
-  "questions": [
-    {
-      "subject": "Português",
-      "topic": "Morfologia",
-      "exam": "Autoral",
-      "question": "Substantivos nomeiam seres e conceitos.",
-      "options": ["Certo", "Errado"],
-      "answer": 0,
-      "explanation": "É uma função do substantivo.",
-      "source": "Exemplo autoral"
-    }
-  ],
-  "reviews": [
-    {
-      "subject": "Português",
-      "title": "Substantivos",
-      "summary": "Resumo pessoal.",
-      "nodes": ["Definição: nomeia", "Exemplo: livro"]
-    }
-  ]
-}
-```
-
-O campo `answer` é o índice da alternativa correta, começando em zero; use `null` se não houver gabarito. O campo `exam` pode indicar a banca. Arquivos JSON inválidos são recusados com indicação do erro. Os materiais importados ficam em IndexedDB no navegador (sujeito à quota e à limpeza de dados); o progresso fica em localStorage. Não há sincronização entre dispositivos. Guarde os arquivos originais.
+O catálogo público contém somente metadados (título, matéria, categoria e tamanho), não contém URLs individuais nem IDs privados do Google Drive. Em um navegador que já recebeu o catálogo privado na versão anterior, os links diretos continuam funcionando; nos demais, o botão **Localizar PDF no Drive** abre a pesquisa pelo título na conta autorizada. Os resultados dependem do acesso e da indexação do Drive. O site não contém os PDFs nem altera suas permissões. O progresso e favoritos permanecem locais.
 
 ## Privacidade e autoria
 
-Não foram incluídos credenciais, arquivos pagos ou cópia do acervo comercial. As questões iniciais são inéditas/autoria própria, e não foram retiradas de provas reais. Os números anunciados pelas coleções externas não representam itens já importados. A biblioteca original continua exigindo autenticação própria.
+Não foram incluídos credenciais, arquivos pagos ou cópia do conteúdo do acervo comercial. O catálogo contém apenas metadados. As questões iniciais são inéditas/autoria própria, e não foram retiradas de provas reais. Os números anunciados pelas coleções externas não representam itens já importados. A biblioteca original continua exigindo autenticação própria.
