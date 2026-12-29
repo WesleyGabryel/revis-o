@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10111c">
+<title>Revisão • Biblioteca pessoal de estudos</title><meta name="description" content="Central pessoal de revisão para concursos públicos.">
+<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="reading-progress"></div>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#inicio"><span class="logo">R<span>.</span></span><span>revisão<span class="brand-sub">ESTÚDIO DE ESTUDOS</span></span></a>
+<nav aria-label="Menu principal">
+<p class="nav-label">ESTUDAR</p>
+<a href="#inicio" data-nav="inicio"><span>⌂</span> Visão geral</a>
+<a href="#resumos" data-nav="resumos"><span>≡</span> Leitura rápida</a>
+<a href="#questoes" data-nav="questoes"><span>✓</span> Questões</a>
+<a href="#mapas" data-nav="mapas"><span>◇</span> Mapas mentais</a>
+<a href="#salvos" data-nav="salvos"><span>☆</span> Favoritos</a>
+<p class="nav-label">BIBLIOTECA</p>
+<a href="#arquivos" data-nav="arquivos"><span>▤</span> Meus materiais</a>
+<a href="#fontes" data-nav="fontes"><span>↗</span> Coleções originais</a>
+</nav>
+<div class="side-bottom"><div class="status"><i></i> Biblioteca pessoal</div><small>Seu progresso fica neste dispositivo.</small></div>
+</aside>
+<div class="shell">
+<header class="topbar"><button id="menu" class="iconbtn mobile" aria-label="Abrir menu">☰</button><div class="breadcrumb">Estúdio / <strong id="crumb">Visão geral</strong></div><button id="theme" class="iconbtn" aria-label="Alternar tema">☼</button><button class="avatar" aria-label="Perfil Wesley">W</button></header>
+<main id="main" tabindex="-1"></main>
+<footer>Revisão pessoal · Conteúdo autoral e arquivos importados localmente.</footer>
+</div>
+<dialog id="dialog"><article class="modal"><button class="close iconbtn" aria-label="Fechar">×</button><div id="modalbody"></div></article></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Ative o JavaScript para usar a plataforma.</noscript>
+</body></html>
