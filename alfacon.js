@@ -39,5 +39,5 @@ const AlfaCon = (() => {
     if(el.dataset.act==='alfa-prompt'&&m)showPrompt(m);
     if(el.dataset.act==='alfa-plan'&&m)Planner.openAlfa(m[0]);
     if(el.dataset.act==='alfa-copy'){const t=$('#alfa-prompt-text');if(!t)return;try{await navigator.clipboard.writeText(t.value);toast('Prompt copiado!')}catch{t.focus();t.select();toast('Selecione e copie o prompt.')}}});
-  return{render};
+  return{render,pdfLink(subject){const m=materias.find(x=>x[0]===subject);return url(m?pathFor(m):'/aulas/materiais?curso='+course)},materialsLink(){return url('/aulas/materiais?curso='+course)}};
 })();
